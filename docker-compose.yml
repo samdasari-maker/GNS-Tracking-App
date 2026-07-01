@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  tileserver:
+    image: maptiler/tileserver-gl:latest
+    container_name: nd-tileserver
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data/tiles:/data
+    restart: unless-stopped
+    command: --mbtiles /data/india.mbtiles
+
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    container_name: nd-osrm
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data/osrm:/data
+    restart: unless-stopped
+    command: >
+      osrm-routed --algorithm mld /data/india-latest.osrm
